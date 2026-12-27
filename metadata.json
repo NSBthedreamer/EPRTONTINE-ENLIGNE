@@ -1,0 +1,6 @@
+{
+  "name": "TontinePro — Gestion de Tontine & Prêts Solidaires",
+  "description": "Plateforme de gestion de tontines, cotisations avec simulateur USSD, caisse de prêts solidaires avec système de garants, signature électronique et liens éphémères sécurisés.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,70 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and authentication identity",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "role": { "type": "string", "enum": ["membre", "admin"] },
+        "kycStatus": { "type": "string", "enum": ["VERIFIE", "EN_COURS", "NON_VERIFIE"] },
+        "cniNumber": { "type": "string" },
+        "reputationScore": { "type": "number" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "name", "email", "role"]
+    },
+    "PaymentProof": {
+      "title": "PaymentProof",
+      "description": "Mobile Money payment receipt submitted for verification",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "tontineId": { "type": "string" },
+        "tontineName": { "type": "string" },
+        "memberId": { "type": "string" },
+        "memberName": { "type": "string" },
+        "amount": { "type": "number" },
+        "operator": { "type": "string" },
+        "transactionId": { "type": "string" },
+        "status": { "type": "string", "enum": ["en_attente", "validee", "rejetee"] },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["id", "tontineId", "memberId", "amount", "operator", "status"]
+    },
+    "Loan": {
+      "title": "Loan",
+      "description": "Solidarity loan contract and amortization",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "reference": { "type": "string" },
+        "borrowerName": { "type": "string" },
+        "borrowerType": { "type": "string", "enum": ["membre", "externe"] },
+        "amount": { "type": "number" },
+        "purpose": { "type": "string" },
+        "status": { "type": "string" },
+        "dueDate": { "type": "string" },
+        "guarantorName": { "type": "string" }
+      },
+      "required": ["id", "reference", "borrowerName", "amount", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Collection of user profiles"
+    },
+    "/paymentProofs/{proofId}": {
+      "schema": "PaymentProof",
+      "description": "Collection of submitted Mobile Money payment proofs"
+    },
+    "/loans/{loanId}": {
+      "schema": "Loan",
+      "description": "Collection of solidarity loans"
+    }
+  }
+}
